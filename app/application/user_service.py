@@ -21,28 +21,24 @@ class CuentaService:
         self._message_broker = message_broker
 
     def listar_cuentas(self) -> List[CuentaBancaria]:
-        """Caso de uso: listar todas las cuentas bancarias."""
+
         return self._repository.obtener_todas()
 
     def obtener_cuenta(self, cuenta_id: int) -> CuentaBancaria:
-        """Caso de uso: obtener una cuenta por ID."""
+
         cuenta = self._repository.obtener_por_id(cuenta_id)
         if cuenta is None:
             raise CuentaNoEncontradaError(cuenta_id)
         return cuenta
 
     async def crear_cuenta(self, titular: str, tipo: str, saldo: float) -> dict:
-        """
-        Caso de uso: crear una nueva cuenta bancaria.
-        Al crearla, genera un resumen de apertura y lo envía por RabbitMQ.
-        """
+
         nueva_cuenta = CuentaBancaria(titular=titular, tipo=tipo, saldo=saldo)
         try:
             cuenta_creada = self._repository.crear(nueva_cuenta)
         except Exception:
             raise CuentaDuplicadaError(titular)
 
-        # Generar el resumen de apertura y enviarlo por RabbitMQ
         resumen = cuenta_creada.generar_resumen_apertura()
         await self._message_broker.publicar_mensaje(resumen)
 
@@ -58,7 +54,6 @@ class CuentaService:
         }
 
     async def eliminar_cuenta(self, cuenta_id: int) -> dict:
-        """Caso de uso: cerrar/eliminar una cuenta bancaria."""
         cuenta = self._repository.obtener_por_id(cuenta_id)
         if cuenta is None:
             raise CuentaNoEncontradaError(cuenta_id)

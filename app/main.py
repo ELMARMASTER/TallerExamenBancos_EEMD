@@ -1,7 +1,3 @@
-"""
-Punto de entrada de la aplicación FastAPI.
-Aquí solo se ensambla la app e incluye los routers.
-"""
 from fastapi import FastAPI
 
 from app.infrastructure.api.user_router import router
