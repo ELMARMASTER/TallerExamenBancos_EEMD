@@ -1,40 +1,46 @@
+"""
+🔴 ADAPTADOR DE ENTRADA - Consumidor de RabbitMQ
+Escucha mensajes de la cola de RabbitMQ y los procesa (resúmenes de apertura, depósitos, retiros, etc.)
+"""
 import pika
 import sys
 import os
 
+from app.infrastructure.config import RABBIT_QUEUE
+
+
 def main():
-    
     credentials = pika.PlainCredentials('admin', 'password123')
-    
+
     connection = pika.BlockingConnection(
         pika.ConnectionParameters(
-            host='127.0.0.1', 
-            port=5672, 
-            credentials=credentials
+            host='127.0.0.1',
+            port=5672,
+            credentials=credentials,
         )
     )
     channel = connection.channel()
 
-   
-    channel.queue_declare(queue='unachlidts', durable=True)
+    channel.queue_declare(queue=RABBIT_QUEUE, durable=True)
 
     def callback(ch, method, properties, body):
         mensaje = body.decode()
-        print(f" [x] Recibido: {mensaje}")
+        print(f"\n [x] Mensaje recibido:\n{mensaje}\n")
         # Guardar en el archivo de texto
-        with open("mensajes_recibidos.txt", "a") as f:
-            f.write(mensaje + "\n")
+        with open("movimientos_bancarios.txt", "a") as f:
+            f.write(mensaje + "\n\n")
 
     channel.basic_consume(
-        queue='unachlidts', 
-        on_message_callback=callback, 
-        auto_ack=True
+        queue=RABBIT_QUEUE,
+        on_message_callback=callback,
+        auto_ack=True,
     )
 
-    print(' [*] Esperando mensajes. Presione CTRL+C para salir')
+    print(' [*] Esperando mensajes bancarios. Presione CTRL+C para salir')
     channel.start_consuming()
 
-if __name__ == '__main__':  
+
+if __name__ == '__main__':
     try:
         main()
     except KeyboardInterrupt:

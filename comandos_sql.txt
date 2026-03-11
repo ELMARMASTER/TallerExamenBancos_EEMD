@@ -1,0 +1,8 @@
+Ver cuentas
+SELECT * FROM cuentas_bancarias;
+
+Ver itulares y saldos
+SELECT titular, saldo FROM cuentas_bancarias;
+
+Ver cuenta por ID
+SELECT * FROM cuentas_bancarias WHERE id = 1;

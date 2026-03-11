@@ -1,0 +1,66 @@
+══════════════════════════════════════════════════
+   REGISTRO DE MOVIMIENTOS BANCARIOS - RabbitMQ
+══════════════════════════════════════════════════
+
+═══════════════════════════════════════
+   RESUMEN DE APERTURA DE CUENTA
+═══════════════════════════════════════
+  ID Cuenta:  1
+  Titular:    Guillermo
+  Tipo:       Ahorro
+  Saldo:      $100,000.00
+  Fecha:      2026-03-10 18:12:09
+═══════════════════════════════════════
+
+═══════════════════════════════════════
+   RESUMEN DE APERTURA DE CUENTA
+═══════════════════════════════════════
+  ID Cuenta:  2
+  Titular:    Turren
+  Tipo:       Ahorro
+  Saldo:      $50,000.00
+  Fecha:      2026-03-10 18:16:38
+═══════════════════════════════════════
+
+═══════════════════════════════════════
+   RESUMEN DE APERTURA DE CUENTA
+═══════════════════════════════════════
+  ID Cuenta:  3
+  Titular:    Pistaches
+  Tipo:       Credito
+  Saldo:      $30,000.00
+  Fecha:      2026-03-10 18:19:55
+═══════════════════════════════════════
+
+═══════════════════════════════════════
+   RESUMEN DE APERTURA DE CUENTA
+═══════════════════════════════════════
+  ID Cuenta:  4
+  Titular:    Kenn
+  Tipo:       Credito
+  Saldo:      $200,000.00
+  Fecha:      2026-03-10 18:20:21
+═══════════════════════════════════════
+
+═══════════════════════════════════════
+   RESUMEN DE APERTURA DE CUENTA
+═══════════════════════════════════════
+  ID Cuenta:  5
+  Titular:    Goni
+  Tipo:       Credito
+  Saldo:      $10,000.00
+  Fecha:      2026-03-10 18:20:40
+═══════════════════════════════════════
+
+═══════════════════════════════════════
+   RESUMEN DE APERTURA DE CUENTA
+═══════════════════════════════════════
+  ID Cuenta:  6
+  Titular:    Akira
+  Tipo:       Credito
+  Saldo:      $1,000.00
+  Fecha:      2026-03-10 18:21:22
+═══════════════════════════════════════
+
+CIERRE DE CUENTA: La cuenta 6 del titular 'Akira' fue cerrada permanentemente.
+

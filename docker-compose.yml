@@ -11,18 +11,19 @@ services:
       - "15672:15672"
 
   db:
-    image: postgres:15
-    container_name: postgres_db
+    image: mysql:8.0
+    container_name: mysql_db
     restart: always
     environment:
-      - POSTGRES_USER=melman
-      - POSTGRES_PASSWORD=taller_pass
-      - POSTGRES_DB=mi_proyecto_db
+      - MYSQL_ROOT_PASSWORD=root_pass
+      - MYSQL_USER=melman
+      - MYSQL_PASSWORD=taller_pass
+      - MYSQL_DATABASE=mi_proyecto_db
     ports:
-      - "5432:5432"
+      - "3307:3306"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - mysql_data:/var/lib/mysql
 
 volumes:
   rabbitmq_data:
-  postgres_data:
+  mysql_data:
